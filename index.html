@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VTuber 直播看板</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17131f);--ink:light-dark(#1d1726,#f6f1fa);--dim:light-dark(#625a6e,#b6abc4);--line:light-dark(#e3dfe8,#3a3247);--soft:light-dark(#d9f2f7,#1d3a45);--hot:#ff6a5c;--btn:light-dark(#1d1726,#f6f1fa);--btnink:light-dark(#fff,#17131f)}
 *{box-sizing:border-box;min-width:0}
@@ -15,10 +15,25 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 h2{font-size:26px;font-weight:900;line-height:1.2;margin:0 0 16px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-header{background:var(--hot);color:#1d1726;padding:28px 0 22px}
-header .w{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between}
-h1{font-size:clamp(32px,5vw,48px);font-weight:900;line-height:1.1;margin:0}
-#stamp{margin:0;font-weight:500}
+header{background:var(--hot);color:#1d1726;position:relative;overflow:hidden;isolation:isolate}
+header::before{content:"";position:absolute;z-index:-1;inset:-120% -20%;background:repeating-conic-gradient(from 0deg at 76% 52%,#ff8374 0 7deg,transparent 7deg 14deg)}
+header .w{display:grid;grid-template-columns:1fr minmax(0,400px);gap:0 24px;align-items:end}
+.brand{padding:34px 0 26px;align-self:center}
+h1{font:400 clamp(44px,8vw,92px)/1.02 "Dela Gothic One","Noto Sans TC",sans-serif;margin:0;color:#fff;-webkit-text-stroke:10px #1d1726;paint-order:stroke fill;filter:drop-shadow(5px 6px 0 #1d1726)}
+h1 span{display:block}h1 .big{color:#ffe25c}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:18px;font-weight:700}
+#count{background:#1d1726;color:#fff;border-radius:6px;padding:5px 12px}
+#count::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--hot);margin-right:8px}
+#stamp{margin:0}
+.hero{display:block;width:100%;margin-bottom:-1px}
+.tabs{background:#1d1726;color:#fff}
+.tabs .w{display:flex;gap:4px}
+.tabs a{padding:13px 20px;min-height:48px;text-decoration:none;font-weight:700;border-bottom:4px solid transparent}
+.tabs a[aria-current]{border-color:#ffe25c;color:#ffe25c}
+body.only .bar,body.only .now,body.only .next{display:none}
+body.only .plan{padding-top:28px;min-height:60vh}
+body.only .ev em{-webkit-line-clamp:4}
+@media(max-width:759px){header .w{grid-template-columns:1fr 128px;gap:8px}.brand{padding:22px 0 18px}h1{-webkit-text-stroke-width:7px;filter:drop-shadow(3px 4px 0 #1d1726)}.tabs a{flex:1;text-align:center;padding-inline:8px}}
 #note{background:#ffe25c;color:#1d1726;padding:10px 0;font-weight:500}
 .bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:18px}
 .bar input{flex:1 1 220px;height:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 14px}
@@ -68,7 +83,22 @@ footer{padding-block:24px;font-size:14px;color:var(--dim)}
 </style>
 </head>
 <body>
-<header><div class="w"><h1>VTuber 直播看板</h1><p id="stamp" role="status">讀取資料中</p></div></header>
+<header><div class="w">
+<div class="brand"><h1><span class="big">VTuber</span> <span>直播看板</span></h1>
+<div class="meta"><span id="count" hidden></span><p id="stamp" role="status">讀取資料中</p></div></div>
+<svg class="hero" viewBox="0 0 400 290" aria-hidden="true" stroke="#1d1726" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="36" y="34" width="328" height="270" rx="16" fill="#8fd8e8"/><path d="M36 74h328V50a16 16 0 0 0-16-16H52a16 16 0 0 0-16 16z" fill="#fff"/>
+<g stroke="none"><circle cx="60" cy="54" r="7" fill="#ff6a5c"/><circle cx="82" cy="54" r="7" fill="#ffe25c"/><circle cx="104" cy="54" r="7" fill="#8fd8e8"/><g fill="#fff"><circle cx="74" cy="118" r="7"/><circle cx="330" cy="236" r="8"/><circle cx="92" cy="214" r="5"/><circle cx="310" cy="106" r="5"/></g></g>
+<path d="M124 292q-26-190 78-190t82 190z" fill="#7a5cc9"/><path d="M136 124l-12-46 46 26zM268 124l14-46-48 26z" fill="#7a5cc9"/>
+<path d="M136 296q6-50 68-50t70 50z" fill="#fff"/><path d="M190 246l14 18 14-18" fill="#ffe25c"/>
+<ellipse cx="204" cy="186" rx="54" ry="54" fill="#ffe3d3"/><path d="M146 190q-4-78 58-78t60 78q-22-12-30-40-14 28-42 32 6-10 6-22-20 26-52 30z" fill="#9b7fe6"/>
+<g stroke="none"><ellipse cx="183" cy="200" rx="7" ry="11" fill="#1d1726"/><circle cx="185" cy="196" r="3" fill="#fff"/><ellipse cx="166" cy="215" rx="9" ry="5" fill="#ffb3a8"/><ellipse cx="243" cy="215" rx="8" ry="5" fill="#ffb3a8"/></g>
+<path d="M219 202q9-10 18 0" fill="none" stroke-width="5"/><path d="M196 217q8 13 17 0z" fill="#ff6a5c" stroke-width="4"/>
+<path d="M144 188q-8-94 60-94t62 94" fill="none" stroke-width="9"/><rect x="130" y="176" width="22" height="42" rx="10" fill="#ffe25c"/><rect x="257" y="176" width="22" height="42" rx="10" fill="#ffe25c"/><path d="M268 218q2 26-34 24" fill="none" stroke-width="5"/>
+<path d="M292 122h84a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10h-56l-18 16v-16h-10a10 10 0 0 1-10-10v-36a10 10 0 0 1 10-10z" fill="#fff"/><path d="M334 166q-20-13-14-24 7-9 14 1 7-10 14-1 6 11-14 24z" fill="#ff6a5c" stroke="none"/>
+<path d="M22 142h72a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H78v14l-16-14H22a10 10 0 0 1-10-10v-26a10 10 0 0 1 10-10z" fill="#ffe25c"/><path d="M34 165h.1M58 165h.1M82 165h.1" stroke-width="11"/>
+</svg></div></header>
+<nav class="tabs" aria-label="頁面"><div class="w"><a href="#board">直播看板</a><a href="#calendar">我的日曆</a></div></nav>
 <div id="note" hidden><div class="w" id="noteText"></div></div>
 <main>
 <div class="w bar">
@@ -160,7 +190,7 @@ function calendar() {
   const chips = [...Object.entries(prefs.fav).map(([id, n]) => `<button data-ch="${esc(id)}" aria-label="取消收藏 ${esc(n)}">★ ${esc(n)} <span aria-hidden="true">✕</span></button>`),
     ...prefs.saved.map(id => prefs.seen[id]).filter(s => s && !isFav(s)).map(s => `<button data-save="${esc(s.id)}" aria-label="從日曆移除 ${esc(s.title)}">${esc(s.channel)}（單場） <span aria-hidden="true">✕</span></button>`)];
   $('chips').innerHTML = chips.join('');
-  $('calNote').textContent = !chips.length ? '還沒有收藏。在直播卡片按「收藏頻道」或「這場加入日曆」，就會出現在這裡。' : !total ? '這幾天沒有收藏的直播。' : '';
+  $('calNote').textContent = !chips.length ? '還沒有收藏。到「直播看板」，在直播卡片按「收藏頻道」或「這場加入日曆」，就會出現在這裡。' : !total ? '這幾天沒有收藏的直播。' : '';
   $('calNote').hidden = !$('calNote').textContent;
 }
 
@@ -183,6 +213,8 @@ function draw() {
     const head = label !== day ? `<h3>${label}</h3>` : ''; day = label;
     return `${head}<article class="row"><time datetime="${esc(s.start)}">${hm(d)}<small>${m > 0 ? span(m) + '後' : '等待開播'}</small></time>${link(s, 'pic', cover(s))}<div class="rt">${link(s, 't', esc(s.title))}<p class="who">${esc(s.channel)}${s.org ? '，' + esc(s.org) : ''}</p></div>${buttons(s)}</article>`;
   }).join('') || '<p class="none">目前沒有符合條件的預定直播。</p>';
+  const on = data.streams.filter(s => s.status === 'live').length;
+  $('count').textContent = `${on} 台直播中`; $('count').hidden = !on;
   const age = data.updated_at ? -mins(data.updated_at) : 0;
   $('stamp').textContent = sample ? '示範模式' : `資料更新於 ${new Date(data.updated_at).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}`;
   const note = sample ? '這是虛構的範例，封面是示意圖。照 README 設定好自動抓取後，會換成真的直播和 YouTube 封面。' : age > 90 ? `資料已經 ${span(age)}沒更新，請檢查 GitHub Actions 是否正常執行。` : '';
@@ -219,6 +251,25 @@ $('q').addEventListener('input', draw);
 const lower = i => { if (i.src.includes('hq720')) i.src = i.src.replace('hq720', 'mqdefault'); else i.remove(); };
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') lower(e.target); }, true);
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.naturalWidth <= 120) lower(e.target); }, true);
+// 網址加上 #calendar 就只顯示日曆，可以直接加入書籤
+function view() {
+  const only = location.hash === '#calendar';
+  document.body.classList.toggle('only-cal', only);
+  document.querySelectorAll('.views a').forEach(a => a.hash === (only ? '#calendar' : '#board') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.title = only ? '我的收藏日曆' : 'VTuber 直播看板';
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', view);
+view();
+// 網址加上 #calendar 就只看日曆，可以加入書籤
+function view() {
+  const only = location.hash === '#calendar';
+  document.body.classList.toggle('only', only);
+  document.title = only ? '我的收藏日曆' : 'VTuber 直播看板';
+  for (const a of document.querySelectorAll('.tabs a')) a.hash === (only ? '#calendar' : '#board') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+}
+addEventListener('hashchange', view);
+view();
 load();
 setInterval(load, 5 * 60000);
 }
