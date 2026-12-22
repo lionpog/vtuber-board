@@ -30,10 +30,11 @@ h1 span{display:block}h1 .big{color:#ffe25c}
 .tabs .w{display:flex;gap:4px}
 .tabs a{padding:13px 20px;min-height:48px;text-decoration:none;font-weight:700;border-bottom:4px solid transparent}
 .tabs a[aria-current]{border-color:#ffe25c;color:#ffe25c}
-body.only .bar,body.only .now,body.only .next{display:none}
-body.only .plan{padding-top:28px;min-height:60vh}
-body.only .ev em{-webkit-line-clamp:4}
-@media(max-width:759px){header .w{grid-template-columns:1fr 128px;gap:8px}.brand{padding:22px 0 18px}h1{-webkit-text-stroke-width:7px;filter:drop-shadow(3px 4px 0 #1d1726)}.tabs a{flex:1;text-align:center;padding-inline:8px}}
+body:not([data-view=board]) .now,body:not([data-view=upcoming]) .next,body[data-view=upcoming] .plan,body[data-view=calendar] .bar{display:none}
+.next{min-height:60vh}
+body[data-view=calendar] .plan{padding-top:28px;min-height:60vh}
+body[data-view=calendar] .ev em{-webkit-line-clamp:4}
+@media(max-width:759px){header .w{grid-template-columns:1fr 128px;gap:8px}.brand{padding:22px 0 18px}h1{-webkit-text-stroke-width:7px;filter:drop-shadow(3px 4px 0 #1d1726)}.tabs a{flex:1;white-space:nowrap;text-align:center;padding-inline:8px}}
 #note{background:#ffe25c;color:#1d1726;padding:10px 0;font-weight:500}
 .bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:18px}
 .bar input{flex:1 1 220px;height:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 14px}
@@ -82,7 +83,7 @@ a.ev:hover em{text-decoration:underline}
 footer{padding-block:24px;font-size:14px;color:var(--dim)}
 </style>
 </head>
-<body>
+<body data-view="board">
 <header><div class="w">
 <div class="brand"><h1><span class="big">VTuber</span> <span>直播看板</span></h1>
 <div class="meta"><span id="count" hidden></span><p id="stamp" role="status">讀取資料中</p></div></div>
@@ -98,7 +99,7 @@ footer{padding-block:24px;font-size:14px;color:var(--dim)}
 <path d="M292 122h84a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10h-56l-18 16v-16h-10a10 10 0 0 1-10-10v-36a10 10 0 0 1 10-10z" fill="#fff"/><path d="M334 166q-20-13-14-24 7-9 14 1 7-10 14-1 6 11-14 24z" fill="#ff6a5c" stroke="none"/>
 <path d="M22 142h72a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H78v14l-16-14H22a10 10 0 0 1-10-10v-26a10 10 0 0 1 10-10z" fill="#ffe25c"/><path d="M34 165h.1M58 165h.1M82 165h.1" stroke-width="11"/>
 </svg></div></header>
-<nav class="tabs" aria-label="頁面"><div class="w"><a href="#board">直播看板</a><a href="#calendar">我的日曆</a></div></nav>
+<nav class="tabs" aria-label="頁面"><div class="w"><a href="#board">直播看板</a><a href="#upcoming">即將開播</a><a href="#calendar">我的日曆</a></div></nav>
 <div id="note" hidden><div class="w" id="noteText"></div></div>
 <main>
 <div class="w bar">
@@ -251,22 +252,13 @@ $('q').addEventListener('input', draw);
 const lower = i => { if (i.src.includes('hq720')) i.src = i.src.replace('hq720', 'mqdefault'); else i.remove(); };
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') lower(e.target); }, true);
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.naturalWidth <= 120) lower(e.target); }, true);
-// 網址加上 #calendar 就只顯示日曆，可以直接加入書籤
+// 每個分頁有自己的網址（#board、#upcoming、#calendar），可以加入書籤
+const VIEWS = { board: 'VTuber 直播看板', upcoming: '即將開播', calendar: '我的收藏日曆' };
 function view() {
-  const only = location.hash === '#calendar';
-  document.body.classList.toggle('only-cal', only);
-  document.querySelectorAll('.views a').forEach(a => a.hash === (only ? '#calendar' : '#board') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  document.title = only ? '我的收藏日曆' : 'VTuber 直播看板';
-  scrollTo(0, 0);
-}
-addEventListener('hashchange', view);
-view();
-// 網址加上 #calendar 就只看日曆，可以加入書籤
-function view() {
-  const only = location.hash === '#calendar';
-  document.body.classList.toggle('only', only);
-  document.title = only ? '我的收藏日曆' : 'VTuber 直播看板';
-  for (const a of document.querySelectorAll('.tabs a')) a.hash === (only ? '#calendar' : '#board') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  const v = Object.hasOwn(VIEWS, location.hash.slice(1)) ? location.hash.slice(1) : 'board';
+  document.body.dataset.view = v;
+  document.title = VIEWS[v];
+  for (const a of document.querySelectorAll('.tabs a')) a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
 }
 addEventListener('hashchange', view);
 view();
